@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   deterministic-verify:
-    name: Deterministic Quality Gate
+    name: Deterministic Quality Gate.
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
