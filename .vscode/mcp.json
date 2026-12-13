@@ -1,0 +1,25 @@
+{
+    "servers": {
+        "sqlite-ledger": {
+            "type": "stdio",
+            "command": "python",
+            "args": [
+                "${workspaceFolder}/mcp_tools/sqlite_ledger_server.py"
+            ]
+        },
+        "microsoft-learn": {
+            "type": "http",
+            "url": "https://learn.microsoft.com/api/mcp?maxTokenBudget=500"
+        },
+        "api-key-demo": {
+            "type": "stdio",
+            "command": "python",
+            "args": [
+                "${workspaceFolder}/mcp_tools/api_key_demo_server.py"
+            ],
+            "env": {
+                "DEMO_API_KEY": "${DEMO_API_KEY}"
+            }
+        }
+    }
+}
