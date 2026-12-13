@@ -72,11 +72,7 @@ def generate_invoice(
         ValueError: If an item, tax rate, currency, exchange rate, or split
             count is invalid.
     """
-    if (
-        not isinstance(items, Sequence)
-        or isinstance(items, str | bytes)
-        or not items
-    ):
+    if not isinstance(items, Sequence) or isinstance(items, str | bytes) or not items:
         raise ValueError("items must be a non-empty sequence")
 
     if not isinstance(currency, str):
@@ -94,9 +90,7 @@ def generate_invoice(
             raise ValueError("exchange_rate must be greater than zero")
 
     if split_people is not None and (
-        isinstance(split_people, bool)
-        or not isinstance(split_people, int)
-        or split_people < 1
+        isinstance(split_people, bool) or not isinstance(split_people, int) or split_people < 1
     ):
         raise ValueError("split_people must be a positive integer")
 
