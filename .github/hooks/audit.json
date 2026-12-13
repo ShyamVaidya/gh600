@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "command": "python scripts/hook_prompt_guard.py",
+        "timeoutSec": 5
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": "python scripts/hook_guard.py",
+        "timeoutSec": 10
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "command": "python scripts/hook_post_edit.py",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}
