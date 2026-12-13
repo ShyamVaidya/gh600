@@ -1,7 +1,7 @@
 """Formatting helpers for Indian rupee amounts."""
 
 import math
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 
 def format_inr(amount: float) -> str:

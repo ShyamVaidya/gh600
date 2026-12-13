@@ -1,8 +1,7 @@
 """Calculate Indian Goods and Services Tax (GST) amounts."""
 
 import math
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
-
+from decimal import ROUND_HALF_UP, Decimal
 
 _CENT = Decimal("0.01")
 

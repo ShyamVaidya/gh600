@@ -1,8 +1,7 @@
 """Split a bill evenly among a group of people."""
 
 import math
-from decimal import Decimal, ROUND_HALF_UP, localcontext
-
+from decimal import ROUND_HALF_UP, Decimal, localcontext
 
 _CENT = Decimal("0.01")
 
