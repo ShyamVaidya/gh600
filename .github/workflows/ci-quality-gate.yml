@@ -39,7 +39,7 @@ jobs:
 
   copilot-review:
     name: Advisory Copilot Reviewer
-    if: github.event_name == 'pull_request' && secrets.COPILOT_GITHUB_TOKEN != ''
+    if: github.event_name == 'pull_request'
     needs: deterministic-verify
     runs-on: ubuntu-latest
     continue-on-error: true
@@ -52,15 +52,23 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Node.js for Copilot CLI
+        if: env.COPILOT_GITHUB_TOKEN != ''
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Install Copilot CLI
+        if: env.COPILOT_GITHUB_TOKEN != ''
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
         run: npm install -g @github/copilot@latest
 
       - name: Run Reviewer Agent on PR diff
+        if: env.COPILOT_GITHUB_TOKEN != ''
         env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
         run: |
           copilot -p "Review all changes between origin/${{ github.base_ref }} and HEAD in src/ and tests/. Focus on edge cases, ValueError validation, and adherence to repo skills." \
